@@ -6,6 +6,9 @@ import csv
 import io
 import threading
 import time
+import os
+import base64
+import hmac
 import sqlite3
 from datetime import datetime, timezone, date
 import uuid
@@ -15,6 +18,8 @@ ROOT = Path(__file__).resolve().parent
 DB = ROOT / "campus.db"
 STATIC = ROOT / "static"
 CATEGORIES = dict(json.loads((STATIC / "categories.json").read_text(encoding="utf-8")))
+HOSTED = os.environ.get("HOSTED_MODE") == "1"
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 
 @contextmanager
 def database():
@@ -162,7 +167,23 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def staff_access_allowed(self):
+        path = urlparse(self.path).path
+        staff_pages = {"/staff.html", "/items.html", "/reports.html", "/records.html", "/retention.html"}
+        if not HOSTED or not (path in staff_pages or path.startswith("/api/demo/")):
+            return True
+        expected = "Basic " + base64.b64encode(("staff:" + ADMIN_PASSWORD).encode()).decode()
+        if ADMIN_PASSWORD and hmac.compare_digest(self.headers.get("Authorization", ""), expected):
+            return True
+        self.send_response(401)
+        self.send_header("WWW-Authenticate", 'Basic realm="Campus staff", charset="UTF-8"')
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return False
+
     def do_POST(self):
+        if not self.staff_access_allowed():
+            return
         path = urlparse(self.path).path
         if path in ("/api/demo/retention/settings", "/api/demo/retention/delete"):
             self.retention_action(path)
@@ -444,6 +465,8 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_json({"status": next_status})
 
     def do_GET(self):
+        if not self.staff_access_allowed():
+            return
         url = urlparse(self.path)
         if url.path == "/api/demo/retention":
             with database() as connection:
@@ -544,9 +567,12 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Run the campus lost-and-found website locally")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args()
+    if HOSTED and len(ADMIN_PASSWORD) < 16:
+        parser.error("Hosted mode requires ADMIN_PASSWORD with at least 16 characters.")
     initialize()
     threading.Thread(target=retention_worker, daemon=True).start()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+    with ThreadingHTTPServer((args.host, args.port), Handler) as server:
         print(f"Campus Lost & Found running at http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()
