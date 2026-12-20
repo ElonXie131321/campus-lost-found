@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>紀錄表 · 校園拾物站</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/staff.css">
+  <script src="/records.js" defer></script>
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+</head>
+<body>
+  <header><div class="nav wrap">
+    <a class="brand" href="/"><span class="mark">⌖</span><span id="brand">校園拾物站</span></a>
+    <div class="nav-actions"><a class="nav-button" id="back" href="/staff.html">← 工作台</a><a class="nav-button" id="retentionLink" href="/retention.html">紀錄清理</a><button id="language">EN / 中文</button></div>
+  </div></header>
+  <section class="staff-hero"><div class="wrap">
+    <div class="eyebrow">RECORDS</div><h1 id="title">紀錄表</h1>
+    <p id="subtitle">查看物品、認領與拾獲通報紀錄。</p>
+  </div></section>
+  <main class="wrap listing">
+    <p class="demo-note" id="notice">展示用紀錄表不包含申請人姓名或聯絡方式。</p>
+    <div class="queue-heading"><h2 id="tableTitle">紀錄清單</h2>
+      <a class="primary" id="download" href="/api/demo/records.csv" download>下載 CSV</a>
+    </div>
+    <p id="result" role="status"></p>
+    <div class="table-scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+  </main>
+</body>
+</html>

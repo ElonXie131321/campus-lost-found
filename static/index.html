@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校園失物招領管理系統</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" defer></script>
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="nav wrap">
+      <a class="brand" href="/"><span class="mark">⌖</span><span id="brand">校園拾物站</span></a>
+      <div class="nav-actions">
+        <button id="trackButton" type="button" class="nav-button">查詢進度</button>
+        <a id="reportLink" class="nav-button" href="/report.html">通報拾獲物品</a>
+        <a class="nav-button" href="/staff.html" id="staffLink">管理展示</a>
+        <button id="language" type="button">EN / 中文</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> CAMPUS LOST &amp; FOUND</div>
+          <h1 id="title">遺失的物品，<br>在這裡找回。</h1>
+          <p id="intro">集中瀏覽校園拾獲物品，找到線索，開啟認領流程。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 260 190" fill="none">
+            <circle cx="130" cy="96" r="78" fill="#d8e9df"/>
+            <path d="M71 79l56-23 59 23-56 25z" fill="#eab975" stroke="#28564d" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M71 79v48l59 26v-49z" fill="#e5a85f" stroke="#28564d" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M130 104l56-25v48l-56 26z" fill="#f6cf91" stroke="#28564d" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M99 67l58 24v17l-13 6V96L86 73" fill="#faf0d9" stroke="#28564d" stroke-width="2"/>
+            <path d="M48 55l-9-5m22-10-4-10m132 19 10-7m-2 21 13-2" stroke="#487967" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="wrap guidelines" aria-labelledby="guideTitle">
+      <details>
+        <summary>
+          <span class="guide-icon" aria-hidden="true">i</span>
+          <span class="guide-heading"><strong id="guideTitle">使用規則與認領指南</strong><span id="guideIntro">認領前請閱讀，並了解遺失證件的處理方式。</span></span>
+          <span class="guide-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="guide-content">
+          <h3 id="guideClaimsTitle">認領一般物品</h3>
+          <ul>
+            <li id="guideClaim1">請確認物品可能屬於自己，再提交申請。</li>
+            <li id="guideClaim2">提供大約遺失時間、地點及清單未公開的辨識特徵。</li>
+            <li id="guideClaim3">請保存認領編號，並依審核結果安排領取。</li>
+          </ul>
+          <h3 id="guideFoundTitle">我撿到物品</h3>
+          <ul>
+            <li id="guideFound1">可先通報拾獲物品供工作人員審核，再將物品交給校方服務窗口。</li>
+            <li id="guideFound2">可先聯絡服務窗口確認交付方式。請勿公開物品上的個人資料。</li>
+          </ul>
+          <h3 id="guidePrivacyTitle">個人資料與證件</h3>
+          <ul>
+            <li id="guidePrivacy1">請勿在申請內容填寫身分證字號、證件號碼或其他不必要的個資。</li>
+            <li id="guidePrivacy2">若遺失身分證、學生證或護照，請洽校方服務窗口辦理現場確認與領取。</li>
+            <li id="guidePrivacy3">請勿上傳或公開證件照片。拾獲證件時請交給校方服務窗口。</li>
+          </ul>
+          <div class="guide-contact">
+            <h3 id="contactTitle">聯絡校方服務窗口</h3>
+            <p><span id="phoneLabel">電話</span> · 02-XXXX-XXXX</p>
+            <p><span id="emailLabel">電子郵件</span> · <a href="mailto:campus-help@example.com">campus-help@example.com</a></p>
+            <p class="contact-placeholder" id="contactPlaceholder">以上為展示用佔位資料，請以校方正式聯絡方式為準。</p>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section class="wrap listing">
+      <div class="section-head"><div><div class="eyebrow muted">ITEM DIRECTORY</div><h2 id="listTitle">拾獲物品</h2></div><span id="count" class="count"></span></div>
+      <div class="filters">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜尋物品名稱或地點"></label>
+        <select id="category" aria-label="物品分類"></select>
+      </div>
+      <div id="items" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <dialog id="detailDialog">
+    <div class="dialog-top"><button id="closeDialog" type="button" aria-label="Close">×</button></div>
+    <div id="detailContent"></div>
+  </dialog>
+  <dialog id="trackDialog" aria-labelledby="trackTitle">
+    <div class="dialog-top"><button id="closeTrack" class="close-button" type="button" aria-label="Close">×</button></div>
+    <h2 id="trackTitle">查詢認領進度</h2>
+    <form id="trackForm">
+      <label class="field"><span id="numberLabel">認領編號</span><input name="claim_number" required placeholder="CF-…"></label>
+      <label class="field"><span id="contactLabel">申請時的聯絡方式</span><input name="contact" required></label>
+      <button class="primary" id="trackSubmit" type="submit">查詢</button>
+      <p id="trackResult" role="status"></p>
+    </form>
+  </dialog>
+  <footer><div class="wrap">Campus Lost &amp; Found · 第 11 組</div></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>物品管理 · 校園拾物站</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/staff.css">
+  <script src="/items.js?v=delete-listing-2" defer></script>
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+</head>
+<body>
+  <header><div class="nav wrap">
+    <a class="brand" href="/"><span class="mark">⌖</span><span id="brand">校園拾物站</span></a>
+    <div class="nav-actions">
+      <a class="nav-button" href="/staff.html" id="back">← 認領工作台</a>
+      <button id="language" type="button">EN / 中文</button>
+    </div>
+  </div></header>
+  <main>
+    <section class="staff-hero"><div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> ITEM MANAGEMENT</div>
+      <h1 id="pageTitle">物品管理</h1>
+      <p id="subtitle">新增、編輯及下架公開物品。</p>
+    </div></section>
+    <div class="wrap listing">
+      <p class="demo-note" id="demoNote">僅供本機展示。請勿輸入真實個資或證件內容。</p>
+      <div class="queue-heading">
+        <h2 id="listTitle">物品清單</h2>
+        <button class="primary" type="button" id="add">新增物品</button>
+      </div>
+      <p id="feedback" role="status"></p>
+      <div id="inventory" class="review-list"></div>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <div class="dialog-top"><button class="close-button" type="button" id="close" aria-label="Close">×</button></div>
+    <h2 id="editorTitle">新增物品</h2>
+    <form id="itemForm">
+      <label class="field"><span id="nameZh">物品名稱</span><input name="item_name" required maxlength="150"></label>
+      <label class="field"><span id="categoryLabel">分類</span><select name="category_zh" id="categoryInput"></select></label>
+      <label class="field"><span id="locationZh">拾獲地點</span><input name="item_location" required maxlength="150"></label>
+      <label class="field"><span id="dateLabel">拾獲日期</span><input name="found_at" type="date" required></label>
+      <label class="field"><span id="artLabel">示意圖</span><select name="illustration" id="artInput"></select></label>
+      <label class="field"><span id="photoLabel">示範照片（選填）</span><input id="photoInput" type="file" accept="image/*"></label>
+      <p class="form-note" id="photoNote">照片僅儲存在此瀏覽器。皮夾請只拍外觀。</p>
+      <img id="photoPreview" class="photo-preview" alt="" hidden>
+      <button id="removePhoto" class="nav-button" type="button">移除照片</button>
+      <button class="primary" type="submit" id="save">儲存</button>
+      <p id="formFeedback" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理工作台 · 校園拾物站</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/staff.css">
+  <script src="/staff.js" defer></script>
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+</head>
+<body>
+  <header><div class="nav wrap">
+    <a class="brand" href="/"><span class="mark">⌖</span><span id="brand">校園拾物站</span></a>
+    <div class="nav-actions">
+      <a class="nav-button" href="/" id="home">← 返回首頁</a>
+      <a class="nav-button" href="/items.html" id="manageItems">物品管理</a>
+      <a class="nav-button" href="/reports.html" id="manageReports">拾獲通報</a>
+      <a class="nav-button" href="/records.html" id="recordsLink">紀錄表</a>
+      <button id="language" type="button">EN / 中文</button>
+    </div>
+  </div></header>
+  <main>
+    <section class="staff-hero"><div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> STAFF WORKSPACE</div>
+      <h1 id="pageTitle">認領管理工作台</h1>
+      <p id="subtitle">集中查看申請、審核認領並追蹤處理進度。</p>
+    </div></section>
+    <div class="wrap listing">
+      <p class="demo-note" id="demoNote">僅供本機課堂展示。此頁尚無管理員登入功能，請勿部署或輸入真實個資。</p>
+      <section aria-labelledby="overviewTitle">
+        <div class="eyebrow muted">OVERVIEW</div>
+        <h2 id="overviewTitle">申請總覽</h2>
+        <p class="form-note" id="overviewNote">統計包含處理清單與封存紀錄。選擇狀態可查看所有符合的紀錄。</p>
+        <div id="summary" class="summary"></div>
+      </section>
+      <section class="queue" aria-labelledby="queueTitle">
+        <div class="queue-heading">
+          <div><div class="eyebrow muted">REVIEW QUEUE</div><h2 id="queueTitle">認領申請</h2></div>
+          <button id="refresh" class="nav-button" type="button">重新整理 ↻</button>
+        </div>
+        <div class="archive-tabs" aria-label="Queue view">
+          <button id="activeTab" type="button" aria-pressed="true">處理清單</button>
+          <button id="archiveTab" type="button" aria-pressed="false">封存紀錄</button>
+        </div>
+        <div class="queue-filters">
+          <label><span id="filterLabel">狀態篩選</span> <select id="filter"></select></label>
+          <label><span id="searchLabel">搜尋申請</span> <input id="query" type="search" placeholder="編號、物品或申請人"></label>
+        </div>
+        <p id="feedback" role="status"></p>
+        <div id="claims" class="review-list"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

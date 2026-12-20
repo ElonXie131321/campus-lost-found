@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>紀錄清理 · 校園拾物站</title>
+  <style>
+    :root{font-family:"Microsoft JhengHei",system-ui,sans-serif;color:#203c36;background:#f7f6ef;line-height:1.55}
+    *{box-sizing:border-box}body{margin:0}header{background:#fffdf7;border-bottom:1px solid #dce4d9}
+    .wrap{max-width:1120px;margin:auto;padding:0 24px}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand,.nav-actions{display:flex;align-items:center;gap:10px}.brand{font-weight:800;color:#174a40;text-decoration:none}
+    .mark{background:#17604f;color:white;padding:7px 12px;border-radius:10px}
+    .nav-button{color:#245a4d;text-decoration:none}.staff-hero{background:#e7f0e5;padding:30px 0}
+    h1{margin:8px 0;color:#174b3e;font-size:clamp(32px,4vw,48px)}h2{margin:12px 0}
+    .eyebrow{font-size:12px;letter-spacing:.15em;color:#346b59;font-weight:700}
+    .listing{padding-top:24px;padding-bottom:48px}.demo-note{background:#f3ead7;border-radius:10px;padding:12px;color:#6c5534}
+    .report-form,.review-card{background:#fffdf8;border:1px solid #d5dfd2;border-radius:14px;padding:18px}
+    .report-form{max-width:640px}.field{display:block;margin:10px 0;font-weight:600}
+    .field input{display:block;width:100%;padding:9px;border:1px solid #c6d4c8;border-radius:8px;margin-top:4px}
+    .check-line{display:flex;gap:8px;align-items:center;margin:12px 0}
+    button{font:inherit;cursor:pointer;border:1px solid #c6d4c8;border-radius:9px;padding:8px 14px;background:#fffdf8;color:#245a4d}
+    .primary{background:#17604f;color:white;border:0;border-radius:9px;padding:10px 16px}
+    .queue{margin-top:28px;border-top:1px solid #d5dfd2;padding-top:14px}.review-list{display:grid;gap:12px}
+  </style>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/staff.css">
+  <script src="/retention.js" defer></script>
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+</head>
+<body>
+  <header><div class="nav wrap">
+    <a class="brand" href="/"><span class="mark">⌖</span><span id="brand">校園拾物站</span></a>
+    <div class="nav-actions"><a class="nav-button" id="home" href="/">首頁</a><a class="nav-button" id="back" href="/records.html">← 紀錄表</a><button id="language">EN / 中文</button></div>
+  </div></header>
+  <section class="staff-hero"><div class="wrap">
+    <div class="eyebrow">RECORD RETENTION</div><h1 id="title">紀錄清理</h1>
+    <p id="subtitle">管理已封存且已完成或已拒絕的認領紀錄。</p>
+  </div></section>
+  <main class="wrap listing">
+    <p class="demo-note" id="notice">刪除後無法復原。自動清理預設關閉。</p>
+    <form id="settings" class="report-form">
+      <h2 id="settingsTitle">保留設定</h2>
+      <label class="field"><span id="daysLabel">完成後保留天數</span><input id="days" type="number" min="1" max="3650" required></label>
+      <label class="check-line"><input id="enabled" type="checkbox"><span id="enableLabel">啟用自動清理</span></label>
+      <button class="primary" id="save" type="submit">儲存設定</button>
+    </form>
+    <p id="result" role="status"></p>
+    <section class="queue"><h2 id="previewTitle">符合清理條件</h2><p id="previewNote"></p><div id="preview" class="review-list"></div></section>
+    <section class="queue"><h2 id="archiveTitle">所有可手動刪除的封存紀錄</h2><div id="archive" class="review-list"></div></section>
+    <p id="totals" class="form-note"></p>
+  </main>
+</body>
+</html>

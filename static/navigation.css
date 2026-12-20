@@ -1,0 +1,11 @@
+.site-menus{display:flex;gap:12px;align-items:start;padding-top:8px;padding-bottom:8px}
+.site-menus details{position:relative;min-width:140px}
+.site-menus summary{cursor:pointer;list-style:none;padding:8px 13px;border:1px solid #c6d4c8;border-radius:10px;background:#fffdf8;color:#245a4d;font-size:14px;font-weight:700}
+.site-menus summary::-webkit-details-marker{display:none}
+.site-menus summary::after{content:"⌄";float:right;margin-left:16px}
+.site-menus details[open] summary{background:#e5efe4}
+.menu-links{position:absolute;z-index:5;top:calc(100% + 4px);left:0;min-width:190px;background:#fffdf8;border:1px solid #c6d4c8;border-radius:10px;padding:5px;box-shadow:0 8px 22px #203c3620}
+.menu-links a{display:block;padding:8px 10px;color:#245a4d;text-decoration:none;border-radius:6px;font-size:14px}
+.menu-links a:hover,.menu-links a[aria-current="page"]{background:#e5efe4}
+header .nav-actions .nav-button{display:none}
+@media(max-width:480px){.site-menus details{min-width:120px}.menu-links{min-width:155px}}

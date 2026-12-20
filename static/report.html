@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通報拾獲物品 · 校園拾物站</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="staff.css">
+  <script src="report.js" defer></script>
+  <link rel="stylesheet" href="/navigation.css">
+  <script src="/navigation.js" defer></script>
+</head>
+<body>
+  <header><div class="nav wrap">
+    <a class="brand" href="/"><span class="mark">⌖</span><span id="brand">校園拾物站</span></a>
+    <div class="nav-actions"><a class="nav-button" href="/" id="home">← 首頁</a><button id="language">EN / 中文</button></div>
+  </div></header>
+  <section class="staff-hero"><div class="wrap">
+    <div class="eyebrow">FOUND ITEM REPORT</div><h1 id="title">通報拾獲物品</h1>
+    <p id="intro">通報將由工作人員審核後決定是否公開。</p>
+  </div></section>
+  <main class="wrap listing">
+    <p class="demo-note" id="notice">展示版請使用虛構資料。證件及含個資物品請直接交給校方服務窗口。</p>
+    <form id="reportForm" class="report-form">
+      <label class="field"><span id="categoryLabel">分類</span><select name="category_zh" id="category"></select></label>
+      <p class="form-note" id="categoryHint">衣物包含外套，帽子包含棒球帽與毛帽，髮飾包含髮圈與髮帶。</p>
+      <p id="idInstructions" class="demo-note" hidden>證件請直接交給校方服務窗口辦理，勿填寫或上傳證件資料。</p>
+      <div id="ordinaryFields">
+      <label class="field"><span id="nameZh">物品名稱</span><input name="name" required maxlength="150"></label>
+      <label class="field"><span id="locationZh">拾獲地點（請填一般區域）</span><input name="location" required maxlength="150"></label>
+      <label class="field"><span id="dateLabel">拾獲日期</span><input name="found_at" type="date" required></label>
+      <label class="field"><span id="contactLabel">聯絡方式（僅供工作人員聯繫）</span><input name="contact" required maxlength="200"></label>
+      <label class="check-line"><input type="checkbox" id="confirm" required><span id="confirmLabel">此物品不含身分文件或個人資料。</span></label>
+      <button class="primary" id="submit" type="submit">送出通報</button>
+      </div>
+      <p id="result" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>
